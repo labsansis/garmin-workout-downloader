@@ -4,7 +4,7 @@ if (!("browser" in self)) {
 
 function extractAuthHeader(e) {
   for (let header of e.requestHeaders) {
-    if (header.name === "Authorization" && header.value.startsWith("Bearer")) {
+    if (header.name === "Connect-Csrf-Token") {
       browser.storage.session.set({ garminAuthHeader: header.value });
     }
   }
